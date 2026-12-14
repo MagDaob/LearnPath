@@ -1,0 +1,16 @@
+.road{font-size:14px;overflow-wrap:anywhere;line-height:1.6}
+.roadNext{margin:12px 0 18px;border-radius:16px;padding:13px 16px;background:var(--p);color:var(--dim)}
+.roadNext b{display:block;font-size:18px;color:var(--ink);margin:2px 0}
+.roadNext small,.road .now .row small{color:var(--accent)}
+.roadStep{position:relative;margin-left:7px;padding:0 0 22px 19px;border-left:1px solid var(--edge)}
+.roadStep:before{content:"";width:9px;height:9px;background:var(--surface,#fff);border:2px solid var(--edge);border-radius:100%;position:absolute;top:5px;left:-7px}
+.roadStep.now:before{background:var(--accent);border-color:var(--accent)}
+.roadStep p,.road details{font-size:13px;color:var(--dim);margin:4px 0}
+.road summary{cursor:pointer}.roadStep .row{justify-content:space-between;align-items:flex-start;gap:6px}.roadStep .row small{flex:none}
+.roadStep .chips{margin-top:10px;gap:6px}.road .chip{font-size:13px;padding:5px 13px}.road .now .chip:last-child{background:var(--accent);color:var(--surface,#fff);border-color:transparent}
+.dark .road .now .chip:last-child{color:#18382f}
+
+
+.road .relNote{padding:10px 12px;margin-top:8px;background:var(--p);border-radius:12px;line-height:1.75;color:var(--ink)}
+.road .relNote button{color:var(--accent);padding:5px 0;font-size:13px}
+.road details[open] summary{margin-bottom:6px;color:var(--accent)}

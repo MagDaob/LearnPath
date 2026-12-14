@@ -1,0 +1,11 @@
+.learning details{border-top:1px solid var(--edge);margin:12px 0;padding-top:12px}
+.learning summary{cursor:pointer;font-weight:600}
+.learning summary small{display:block;margin-top:5px;color:var(--accent);font-weight:400}
+.learning p,.learning .ref{font-size:14px;line-height:1.7;margin:9px 0;overflow-wrap:anywhere}
+.outcomes{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;gap:8px;font-size:13px;padding:12px 3px;background:var(--p);border-radius:12px;font-variant-numeric:tabular-nums}
+.learning small{line-height:1.7}.changeMethod{margin:4px 0 10px;color:var(--accent)}
+
+
+.paired{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.paired>div{background:var(--p);border-radius:12px;padding:6px 0;text-align:center}
+.paired .scene text{font-size:20px}.paired small{font-size:12px}

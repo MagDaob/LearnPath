@@ -1,0 +1,114 @@
+/* Reading surface and keyboard controls */
+:root{color-scheme:only light;--ink:#172c2b;--accent:#096b5b;--tint:#e8f6f0;--edge:#d9e3e0}
+body{--dim:#546561;--v:var(--accent);color:var(--ink);background:white;font-family:system-ui,"Microsoft YaHei UI",sans-serif}
+main,#dock,.composer,textarea,#text,input,select,option,dialog,.panel select,#menu,#pop{color-scheme:only light;color:var(--ink);background-color:#fff}
+input,textarea,select,#text{caret-color:var(--accent);-webkit-text-fill-color:currentColor}
+input::placeholder,textarea::placeholder,#text::placeholder{color:#62736f;opacity:1;-webkit-text-fill-color:#62736f}
+::selection{color:#132f27;background:#beebd9}
+textarea:focus,input:focus,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#text{outline:0;font-size:16px;line-height:1.58;min-height:46px;padding:7px 9px;max-height:min(26dvh,180px);overflow:auto}
+#dock{padding-top:9px;padding-bottom:max(18px,env(safe-area-inset-bottom));position:relative}
+.composer{padding:10px 12px;border:1px solid #cbd9d5;border-radius:24px;box-shadow:0 3px 16px #2136310c,0 1px 3px #21363106}
+.composer:focus-within{border-color:#77a698;box-shadow:0 0 0 3px #eaf5f0,0 6px 20px #12473708}
+.tools{gap:8px;min-width:0}.tools label{position:relative;min-height:36px;border-radius:20px;padding:0 8px 0 10px;gap:5px;color:#334943;background:#f2f6f5}
+.tools label:hover,.tools label:focus-within{background:#e9f2ee}
+.tools label:after{content:'';height:5px;width:5px;transform:rotate(45deg);border:solid #47635b;border-width:0 1.5px 1.5px 0;position:absolute;right:12px;top:13px;pointer-events:none}
+.tools select{appearance:none;font-size:13px;padding:4px 18px 4px 0;field-sizing:content;text-overflow:ellipsis;color:inherit;background:transparent}
+.tools label svg{color:#44615a;width:16px;height:16px}
+.tools #plus,.tools #send{flex:none;width:38px;height:38px;border:0;border-radius:50%;padding:0}
+.tools #plus{color:#304943;background:#eef3f1}.tools #send{background:var(--accent);color:white}
+.tools #plus svg,.tools #send svg{height:21px;width:21px;stroke-width:2}
+.tools #send:hover{background:#075245}.tools #plus:hover{background:#e1eee9}
+#menu,#pop{border:1px solid #dce4e1;box-shadow:0 4px 18px #142b2721;background:#fff;color:#172c2b}
+#menu button:last-child{color:var(--accent);font-weight:600}#menu button:hover{background:#edf5f2}
+nav{background:#f6f8f7;border-right:1px solid #eef2ef;gap:9px}nav .logo{color:#096b5b}
+nav .on{background:#dfeee7;color:#095d4d}.logo svg{stroke-width:2.3}
+.empty svg{width:42px;height:42px;color:#18826c}.empty h1{font-weight:550;letter-spacing:.02em}
+.mine{background:#ecf4f0;color:#1f3932}.botname{color:var(--accent)}
+.more{opacity:1;color:#526761}.quiz,.panel{border-color:var(--edge)}
+/* Interactive diagrams */
+.lab{border:1px solid #d6e5e0;background:#fff;border-radius:20px;padding:0;overflow:hidden;margin:20px 0;color:var(--ink)}
+.lab .labtitle{padding:15px 18px 9px;display:flex;align-items:center;justify-content:space-between}
+.lab .labtitle b{font-size:16px;font-weight:650}.labtitle small{color:#0b6856;background:#e9f6ef;border-radius:9px;padding:1px 9px;font-weight:600;font-variant-numeric:tabular-nums}
+.lab .output{margin:4px 14px 12px;padding:10px;border-radius:13px;background:#f4f8f6}
+.diagram{width:100%;height:auto;max-width:470px;display:block;margin:auto;stroke:none;fill:#314b44;font:14px system-ui,sans-serif}
+.diagram .wire{stroke:#9eb5ad;fill:none;stroke-width:1.6}
+.diagram .signal{fill:none;stroke:#08705b;stroke-width:3.3;stroke-linejoin:round;stroke-linecap:round}
+.diagram .caption{fill:#526760;font-size:13px}.diagram .lit{fill:#fff;font-weight:650}
+.diagram .selected{fill:#075e4c;font-weight:700}
+.lab .row{border-top:1px solid #edf2f0;padding:11px 14px;gap:7px;flex-wrap:nowrap;justify-content:flex-start}
+.lab .row button{background:#f1f6f4;color:#24473e;border-radius:11px;min-height:38px;border:none;padding:6px 14px;font-size:14px;white-space:nowrap}
+.lab .row button:first-child{background:#096b5b;color:white}
+.lab .row button:last-child{margin-left:auto}
+.lab .row button:hover{filter:brightness(.95)}
+.lab .readout{margin:5px auto 12px;gap:6px}
+.lab .bit{font:600 20px/38px ui-monospace,Consolas,monospace;box-shadow:none;width:36px;color:#3d5d54;border:1px solid #d6e5e0;border-radius:9px}
+.lab .bit.high{background:#116e5b;color:white;border-color:#116e5b}
+.lab .readout em{font-size:16px;color:#1d5043;margin-left:5px}
+.lab .result{text-align:center;font-size:14px;color:#264d43;margin:5px 0;font-weight:600}
+@media(max-width:620px){
+nav{width:44px}.tools{gap:5px}.tools label{min-height:34px;padding:0 5px 0 9px}.tools label:after{right:9px;top:12px}.tools select{max-width:100%;font-size:12px;padding-right:16px}.tools #plus,.tools #send{height:35px;width:35px}
+.tools #models,.tools #courses{max-width:none;flex:0 1 auto}.tools .space{min-width:0}.composer{padding:7px 9px 9px;border-radius:21px}
+#dock{padding:6px 10px max(12px,env(safe-area-inset-bottom))}#text{padding:7px 6px;min-height:45px}
+.lab .output{margin:3px 9px 9px;padding:8px 3px}.lab .labtitle{padding:11px 12px 8px}.lab .labtitle b{font-size:15px}.lab .row{padding:9px;gap:5px}.lab .row button{font-size:13px;padding:6px 10px}.lab .bit{width:32px;line-height:34px}.lab .result{font-size:13px}
+}
+@media(max-width:365px){.lab .row button{padding:5px 7px;font-size:12px}.tools label{padding-left:6px}.tools .space{display:none}.tools #send{margin-left:auto}.lab .labtitle small{font-size:11px}.lab .labtitle b{font-size:14px}.wrap{padding-inline:10px}.tools #plus,.tools #send{width:32px;height:32px}}
+@media(forced-colors:active){input,textarea,select,#text{color:CanvasText;background:Canvas;-webkit-text-fill-color:CanvasText}.composer{border-color:CanvasText}}
+
+@media(max-width:365px){
+.tools{gap:3px}.tools label{padding:0 4px}.tools select{padding:3px 11px 3px 0;font-size:12px}.tools label:after{right:6px;width:4px;height:4px}.tools #models{flex:0 1 68px}.tools #courses{flex:1 1 92px}.composer{padding-inline:6px}#dock{padding-inline:7px}
+}
+/* Appearance switch. No component rebuild when changing theme. */
+#rail{padding-bottom:max(12px,env(safe-area-inset-bottom));overflow-y:auto}
+#rail button{flex-shrink:0}
+#theme{position:relative;display:grid;place-items:center;padding:0;color:#36594f}
+#theme svg{position:absolute;width:21px;height:21px;transition:opacity .21s ease,transform .39s cubic-bezier(.22,.84,.23,1.16)}
+#theme .sun,html.dark #theme .moon{opacity:0;transform:rotate(-94deg) scale(.45)}
+html.dark #theme .sun{opacity:1;transform:rotate(0deg) scale(1)}
+#theme:active{scale:.92}
+html.dark{color-scheme:only dark;--ink:#e8efee;--accent:#7ddcc0;--edge:#33423f;--surface:#161c1d;--paper:#212a2b;--soft:#2a3636;background:var(--surface)}
+.dark body{--dim:#afbfbd;--line:var(--edge);--p:#243e36;--v:var(--accent);background:var(--surface);color:var(--ink)}
+.dark :is(main,header,#dock,.composer,textarea,#text,input,select,option,dialog,.panel select,#menu,#pop){color-scheme:only dark;background-color:var(--surface);color:var(--ink)}
+.dark nav{background:#111718;border-color:#273433}
+.dark nav button,.dark .more,.dark .mutebtn{color:#b7c9c5}
+.dark :is(.logo,.empty svg,.botname,.purple,.lab .result,.lab .readout em),.dark #menu button:last-child{color:var(--accent)}
+.dark nav .on,.dark .mine,.dark .labtitle small,.dark .pill{background:#233f38;color:#a6edd5}
+.dark .mine{color:#e0f6ee}
+.dark #theme{color:#f2d59a}
+.dark :is(.composer,#text,#menu,#pop,.panel input,.panel select,.panel textarea,.quiz,.quiz textarea,.lab,.lab .bit,.chip,.panel,.file){background:var(--paper);border-color:#3b4a48;color:var(--ink)}
+.dark .composer{box-shadow:0 4px 22px #0002}
+.dark .composer:focus-within{border-color:#609e8d;box-shadow:0 0 0 3px #7ddcc00f}
+.dark :is(input,textarea,#text)::placeholder{color:#acbdb9;-webkit-text-fill-color:#acbdb9}
+.dark .tools label,.dark .tools #plus,.dark .lab .row button,.dark .opt span,.dark .explain{background:#2c3939;color:#e0eae8}
+.dark .tools select{background:transparent;color:#e0eae8}
+.dark .tools label:after{border-color:#b0c6bf}
+.dark .tools label svg{color:#bad1c9}
+.dark .tools #send,.dark .primary,.dark .lab .row button:first-child,.dark .lab .bit.high{background:#81d9bb;color:#102b23}
+.dark .lab .row{border-color:var(--edge)}
+.dark .lab .output{background:#182222}
+.dark .diagram{fill:#dbeae5}
+.dark .diagram .wire{stroke:#7c9590}
+.dark .diagram .signal{stroke:#82dfbd}
+.dark .diagram .caption{fill:#c6d7d3}
+.dark .diagram .selected{fill:#9bf2d1}
+.dark .diagram [fill="#dbeee6"],.dark .diagram [fill="#e0eee8"]{fill:#284e42;stroke:#3f6e60}
+.dark .diagram [fill="#fff"]{fill:#314340}
+.dark .diagram [fill="#096b5b"]{fill:#88e4c4}
+.dark .diagram .lit{fill:#102b23}
+.dark .quiz .opt.good{background:#1e4133;border-color:#4f927a!important;color:#abf0cf}
+.dark .quiz .opt.bad{background:#482d2b;color:#ffc2b7}
+.dark .danger,.dark #status{color:#ffbeab}
+.dark button:hover,.dark #menu button:hover,.dark .tools label:hover,.dark .tools label:focus-within,.dark .tools #plus:hover{background:#344743;color:#effaf7}
+.dark ::selection{background:#366c60;color:white}
+@media(prefers-reduced-motion:no-preference){
+.switching :is(body,nav,main,header,#dock,.composer,textarea,input,select,button,label,small,span,.lab,.output,.row,.mine,.panel,.quiz,.explain,.file,.empty svg,.botname,.diagram,.diagram *,#pop,#menu,.lab .result,.lab em){
+ transition:background-color .26s ease,color .24s ease,border-color .26s ease,box-shadow .26s ease,fill .26s ease,stroke .26s ease
+}}
+@media(prefers-reduced-motion:reduce){#theme svg{transition:none}#theme:active{scale:1}}
+html.dark body .composer .tools label select{background-color:transparent;color:#e0eae8}
+html.dark body .composer .tools label select option{background-color:#212a2b;color:#e8efee}
+#theme svg{transition:none}
+@media(prefers-reduced-motion:no-preference){.switching #theme svg{transition:opacity .21s ease,transform .38s cubic-bezier(.22,.84,.23,1.12)}}
+@media(forced-colors:active){html.dark body :is(input,textarea,select,#text){color:CanvasText;background-color:Canvas;-webkit-text-fill-color:CanvasText}}
+html.dark #dock .tools label select{background:#2c3939;border:0;border-radius:12px;box-shadow:none}
+html.dark #dock .tools label:is(:hover,:focus-within) select{background:#344743}

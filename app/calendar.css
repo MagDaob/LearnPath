@@ -1,0 +1,68 @@
+.calendar{max-width:640px;margin:auto;--datebg:#e8f5f0;--dot:#7389cd;font-size:14px}
+.dark .calendar{--datebg:#243e39;--dot:#a3b5fc}
+.calBar,.calSummary>div,.calKey,.calEntry,.calStudy,.calSoon,.calDialog form>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.calBar button{padding:7px;min-height:34px}.calBar svg,.calStudy svg,.calEntry svg{width:17px;height:17px;flex:none}
+.calBar .calMonth{font-size:19px;font-weight:650;margin-right:auto;padding-left:0}
+.calBar .todayBtn{color:var(--accent);background:var(--p);padding-inline:12px;font-size:13px}
+.calSummary{padding:13px 16px;background:var(--datebg);border-radius:17px;margin:12px 0 15px}
+.calSummary select{max-width:56%;color:var(--ink);font-weight:600;border:none;background:transparent;padding:0;text-overflow:ellipsis;font-size:14px}
+.calSummary .examJump{font-size:12px;padding:5px 7px;color:var(--accent);background:var(--surface,#fff)}
+.calSummary .calPeriod{font-size:17px;padding:8px 0;font-weight:600;text-align:left}
+.calSummary details,.calSummary small{color:var(--dim);font-size:12px;line-height:1.7}.calSummary summary{cursor:pointer}
+#calGrid,.calWeek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;row-gap:5px}
+.calWeek{color:var(--dim);font-size:12px;margin:0 0 9px}
+#calGrid button{position:relative;flex-direction:column;border-radius:0;height:clamp(41px,6vh,60px);gap:0;padding:0;font-size:15px;font-variant-numeric:tabular-nums}
+#calGrid button.during{background:var(--datebg)}
+#calGrid button:nth-child(7n+1),#calGrid button.begin{border-radius:13px 0 0 13px}
+#calGrid button:nth-child(7n),#calGrid button.end{border-top-right-radius:13px;border-bottom-right-radius:13px}
+#calGrid button.muted span{opacity:.48}
+#calGrid span{display:grid;place-items:center;height:29px;width:29px;border-radius:50%}
+#calGrid button[aria-current=date] span{box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
+#calGrid button[aria-pressed=true] span{opacity:1;background:var(--accent);color:var(--surface,#fff);font-weight:600}
+#calGrid button:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
+#calGrid em,.calKey span{display:flex;align-items:center;justify-content:center;gap:3px}
+#calGrid em{height:8px}.calendar i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--dot);flex:none}
+.calendar .exam{--dot:#e76f5c}.calendar .work{--dot:#e7a039}.calendar .review{--dot:#22b093}
+.calKey{justify-content:center;gap:16px;color:var(--dim);font-size:12px;padding:11px 0 16px;border-bottom:1px solid var(--edge)}
+.calAgenda .calBar{margin:11px 0 5px}.calBar b{font-size:16px}.calBar .scope{margin-left:auto;font-size:12px;color:var(--dim);gap:2px}
+.calBar .calAdd{background:var(--accent);color:var(--surface,#fff);border-radius:50%;width:34px}
+.calStudy,.calSoon,.calEntry,.calEmpty{width:100%;padding:11px 2px;text-align:left;font-size:14px;gap:10px}
+.calEntry span:nth-child(2),.calStudy span,.calSoon span{flex:1;min-width:0;overflow-wrap:anywhere}
+.calEntry small,.calStudy small{display:block;margin-top:3px;color:var(--dim)}
+.calEntry .calBadge{font-size:12px;background:color-mix(in srgb,var(--dot) 15%,transparent);padding:6px;border-radius:8px;border-left:3px solid var(--dot)}
+.calStudy{background:var(--p);padding:12px;color:var(--accent);border-radius:14px}
+.calAgenda h3{font-size:14px;margin:19px 0 3px}.calEmpty{color:var(--dim);justify-content:center}
+.calDialog{border:none;width:min(380px,94vw);padding:18px;border-radius:21px;max-height:90dvh;background:var(--surface,#fff);color:var(--ink);box-shadow:0 15px 55px #0003}
+.calDialog::backdrop{background:#12232266;backdrop-filter:blur(3px)}
+.calDialog form{display:grid;gap:13px;grid-template-columns:minmax(0,1fr);font-size:14px}
+.calDialog form b{font-size:18px}.calDialog label{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.calDialog input:not([type=checkbox]),.calDialog select{padding:9px;border-radius:10px;border:1px solid var(--edge);min-width:0;max-width:100%;font-size:14px;background:var(--p);color:var(--ink)}
+.calDialog label>:not([type=checkbox]){max-width:59%!important}.calDialog .calBind{justify-content:flex-start;font-size:13px}
+.calDialog .calBind input{width:17px;height:17px;accent-color:var(--accent)}
+.calKinds button{flex:1;padding:8px 2px;font-size:13px}
+.calKinds button[aria-pressed=true]{color:var(--accent);background:var(--p);font-weight:600}
+.calDialog .primary{background:var(--accent);color:var(--surface,#fff);padding:9px 22px}
+@media(max-width:370px){.calendar .calBar{gap:2px}.calBar .calMonth{font-size:16px}.calSummary{padding:11px}.calSummary .calPeriod{font-size:15px}.calKey{gap:10px}.calBar b{font-size:14px}.calBar .scope{padding:3px}.calEntry{gap:5px}.calAgenda .calBar{flex-wrap:wrap}}
+
+
+.calSummary .calChoose{font-size:14px;font-weight:600;min-width:0;padding:5px 0;max-width:58%;gap:4px}
+.calChoose span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calChoose svg,.calOptions svg{width:14px;height:14px;flex:none}
+.calSummary .calPeriod{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start;align-items:center}
+.calPeriod span{font-weight:500;font-size:12px;white-space:nowrap;color:var(--accent)}
+.calSummary .calOptions button{padding:3px 0;font-size:12px;color:var(--dim)}
+.calSummary .calHow{font-size:12px;line-height:1.7;margin-top:6px;color:var(--dim)}
+.calList{margin:12px 0;display:grid;gap:5px;grid-template-columns:minmax(0,1fr)}
+.calList button{padding:12px;justify-content:flex-start;text-align:left;font-size:14px}
+.calList span{flex:1;overflow-wrap:anywhere}
+.calList button[aria-pressed=true],.calDialog output{background:var(--p);color:var(--accent);padding:12px;border-radius:12px}
+.calList svg{flex:none;width:17px;height:17px}
+.calBar button{white-space:nowrap}
+.calDialog form input:focus-visible{outline:1px solid var(--accent);outline-offset:1px}
+@media(max-width:370px){.calendar .calBar button{padding:5px}.calendar .calBar .calMonth{padding:0;font-size:15px;gap:2px}.calBar button svg{width:15px}.calSummary .calPeriod{font-size:14px}.calSummary .calChoose{font-size:13px}.calSummary .calOptions button{font-size:11px}}
+
+#calGrid{touch-action:pan-y pinch-zoom}
+.calDialog form input:focus-visible{outline:2px solid var(--accent)}
+#calGrid button[aria-pressed=true]:focus:not(:focus-visible){outline:none}
+@media(hover:hover){#calGrid button:hover span{box-shadow:inset 0 0 0 1px var(--accent)}}
+@media(prefers-reduced-motion:no-preference){.calDialog[open]{animation:floatIn .16s ease-out}.calBar button,.calAgenda button,#calGrid button span{transition:background-color .16s,color .16s}}

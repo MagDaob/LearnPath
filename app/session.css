@@ -1,0 +1,10 @@
+.starter{display:flex;align-items:center;flex-direction:column;gap:10px;margin:16px auto;max-width:100%;overflow-wrap:anywhere}
+.starter small{color:var(--dim);font-size:13px}.starter .chip{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.6;padding:8px 16px}
+.starter .more{margin:0;font-size:13px}
+.roundNote{font-size:14px;color:var(--accent);line-height:1.65;margin:10px 0}
+.roundDone{border-top:1px solid var(--edge);margin:15px 0 4px;padding:13px 2px;font-size:14px}
+.roundDone p{margin:5px 0;color:var(--dim)}.roundDone summary{cursor:pointer;color:var(--accent);font-size:13px}
+.roundDone .chips{margin:10px 0}.roundDone .chip[aria-pressed=true]{background:var(--accent);color:var(--surface,#fff)}
+.roundWhy{margin:8px 0 4px;line-height:1.65;font-size:14px;color:var(--dim)}
+.roundWhy summary{color:var(--accent);cursor:pointer}
+

@@ -1,0 +1,38 @@
+#activity{padding:16px;margin:12px 0 18px;border:1px solid var(--edge);border-radius:19px;overflow-wrap:anywhere}
+.activityTop,.activityTotals,.activityKey,.skillBreak summary,.strategyBars div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.activityTop>div{border-radius:11px;background:var(--p);padding:3px;display:flex}
+.activityTop button{padding:6px 10px;border-radius:9px;font-size:12px;color:var(--dim)}
+.activityTop button[aria-pressed=true]{color:var(--accent);background:var(--surface,#fff);box-shadow:0 1px 5px #153c3114}
+.activityTotals{margin:13px 0;justify-content:flex-start;flex-wrap:wrap}
+.activityTotals strong{font-size:26px;letter-spacing:-.5px}.activityTotals span,.activityKey span{font-size:12px;color:var(--dim)}
+.activityTotals small,.activityKey small{margin-left:auto}
+.activityColumns{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.activityColumns button{min-width:0;padding:5px 0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:10px}
+.activityColumns button:hover,.activityColumns button[aria-pressed=true]{background:var(--p)}
+.activityColumns button>span{height:86px;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end;width:60%;max-width:32px;overflow:hidden;background:linear-gradient(transparent 97%,var(--edge) 97%)}
+.activityColumns small{font-size:11px;white-space:nowrap}
+.activityColumns i{display:block}
+.activityColumns .hit,.activityKey span:first-child:before,.rateTrack i{background:#11977f}
+.activityColumns .miss,.activityKey span:nth-child(2):before{background:#f1ab5b}
+.activityKey span:before{content:"";display:inline-block;border-radius:3px;width:9px;height:9px;margin-right:5px}
+.activityKey{padding:8px 0 14px;border-bottom:1px solid var(--edge);margin-bottom:14px;flex-wrap:wrap}
+.periodDetail{background:var(--p);border-radius:14px;padding:12px;margin-bottom:15px;max-height:225px;overflow:auto;font-size:14px}
+#activity p{margin:8px 0;font-size:14px;line-height:1.6}
+#activity>small{display:block;line-height:1.6;margin-top:10px}
+.skillBreak{font-size:14px;border-bottom:1px solid var(--edge);padding:9px 0}
+.skillBreak summary{cursor:pointer;justify-content:flex-start}
+.skillBreak summary:before{content:'›';font-size:19px;color:var(--accent)}
+.skillBreak[open] summary:before{transform:rotate(90deg)}
+.skillBreak summary small{margin-left:auto;white-space:nowrap}
+.rateTrack,.rateTrack i{display:block;height:6px;border-radius:6px}
+.rateTrack{background:var(--edge);margin:7px 0;flex:1}
+.strategyBars{padding:12px 14px;border-radius:15px;background:var(--p)}
+.strategyBars b{font-size:14px;display:block;margin:4px 0}.strategyBars div{margin:6px 0}
+.strategyBars div small:last-child{width:53px;text-align:right}
+.strategyBars div:nth-of-type(even) i{background:#778bdc}
+
+
+.activityColumns button:focus-visible,.activityTop button:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
+.activityColumns .miss{border-radius:5px 5px 0 0}
+.periodDetail{scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+@media(max-width:355px){#activity{padding:12px}.activityTotals{gap:5px}.activityTotals strong{font-size:21px}.activityTotals small{font-size:11px}}

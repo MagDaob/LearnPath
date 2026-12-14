@@ -1,0 +1,28 @@
+.tools .picker,#choices button{display:flex;align-items:center;gap:7px;min-width:0;border:0;color:var(--ink);background:transparent}
+.tools .picker{height:36px;border-radius:20px;max-width:36%;padding:0 11px;font-size:13px;background:#f2f6f5;color:#324d46}
+.tools .picker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools .picker svg,#choices svg{width:16px;height:16px;flex:none;stroke-width:1.7}
+.tools .picker svg:last-child{width:13px;height:13px;transition:transform .18s}
+.tools .picker[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.tools .picker:hover,.tools .picker[aria-expanded=true]{background:#e0f0e9;color:#096353}
+.dark .tools .picker{background:#2c3939;color:#e0eae8}
+.dark .tools .picker:hover,.dark .tools .picker[aria-expanded=true]{background:#304944;color:#b3f2dc}
+#choices{position:fixed;z-index:500;width:min(266px,calc(100vw - 20px));padding:7px;border-radius:19px;border:1px solid #dfe8e4;background:#fff;box-shadow:0 12px 42px #152f2820,0 2px 6px #152f2809;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.dark #choices{background:#23302f;border-color:#3c4a48;box-shadow:0 14px 40px #0005,0 2px 4px #0002}
+#choices .pickTitle{font-size:12px;color:var(--dim);padding:7px 12px 6px}
+#choices button{width:100%;text-align:left;min-height:44px;border-radius:12px;padding:10px 12px;font-size:14px;gap:11px;line-height:1.5}
+#choices span{flex:1;overflow-wrap:anywhere}
+#choices button[aria-pressed=true]{color:#106953;background:#e9f6f0;font-weight:550}
+.dark #choices button[aria-pressed=true]{color:#a4ebd2;background:#2c4840}
+#choices button:hover{background:#eff4f2}.dark #choices button:hover{background:#374944}
+#choices .pickAction{margin-top:9px;position:relative}
+#choices .pickAction:before{content:"";height:1px;position:absolute;left:10px;right:10px;top:-5px;background:var(--edge)}
+#choices .pickAction svg:last-child{color:var(--dim);width:14px}
+#choices .pickHelp{padding:6px 12px 12px;font-size:13px;line-height:1.7;overflow-wrap:anywhere;color:var(--dim)}
+#choices .pickHelp b{color:var(--ink);font-size:16px}
+#choices button:focus:not(:focus-visible),.tools .picker:focus:not(:focus-visible){outline:none}
+#choices button:focus-visible,.tools .picker:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(max-width:515px){.tools .picker{height:34px;font-size:12px;gap:4px;padding:0 8px;max-width:39%}.tools .picker svg:first-child{display:none}#choices{width:min(238px,calc(100vw - 20px))}}
+@media(max-width:365px){.tools .picker{padding:0 6px;gap:2px}.tools #modelPicker{flex-shrink:0}.tools #coursePicker{flex:1}}
+@media(prefers-reduced-motion:no-preference){#choices:not([hidden]){animation:floatIn .16s ease-out}@keyframes floatIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+

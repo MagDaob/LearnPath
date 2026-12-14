@@ -1,0 +1,6 @@
+.focusPanel{padding:17px}.focusRow{padding-top:14px;border-top:1px solid var(--edge);margin:14px 0}.focusRow p{margin:5px 0;color:var(--dim);font-size:14px}
+.focusRow .row:last-child{margin-top:8px}.focusRow details{flex:1;min-width:115px;font-size:13px;color:var(--dim)}
+.focusRow summary{color:var(--accent);cursor:pointer}.focusRow details[open]{flex-basis:100%}.coachResult{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:13px;color:var(--accent);padding:8px 0}
+.quiz .opt.chosen{border-color:var(--accent);background:var(--p);opacity:1}
+.quiz .skip{font-size:13px;color:var(--dim);float:none}.focusRow .ref{overflow-wrap:anywhere}
+

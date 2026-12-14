@@ -1,0 +1,13 @@
+.references{margin:12px 0 4px;color:var(--dim);font-size:13px}
+.references summary{cursor:pointer;padding:5px 0;color:var(--accent);font-weight:550}
+.ref{border-left:2px solid var(--edge);padding:5px 0 6px 13px;margin:12px 0}
+.ref p{color:var(--ink);font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.chapterlist{margin:12px 0;border:1px solid var(--edge);border-radius:15px;overflow:hidden}
+button.sectionlink{display:flex;width:100%;text-align:left;justify-content:space-between;padding:13px 15px;gap:8px;border-radius:0;font-size:15px}
+.sectionlink+.sectionlink{border-top:1px solid var(--edge)}
+.sectionlink small{display:block;margin-top:2px;font-size:12px}
+.sectionlink span:last-child{color:var(--accent);font-size:20px}
+.markpoint[aria-pressed=true]{color:var(--accent);font-weight:650}
+.msgbar .more{min-height:32px}
+@media(max-width:400px){.msgbar{gap:2px}.msgbar .more{font-size:12px;padding:5px 4px;gap:4px}}
+
